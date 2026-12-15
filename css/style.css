@@ -596,6 +596,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .day__badge strong { display: block; font-size: 15.5px; }
 .day__badge span { font-size: 13px; color: var(--muted); line-height: 1.4; display: block; }
 
+/* Раздел команды и ссылки на него временно скрыты. */
+#teachers[hidden], a[href="#teachers"][hidden] { display: none !important; }
+
 /* ---------- Педагоги ---------- */
 .teachers { background: var(--sand); }
 .teachers__grid {
