@@ -316,6 +316,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   line-height: 1;
 }
 .stat__suffix { margin-left: 2px; }
+.stat__label { font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 700; line-height: 1.1; color: var(--kiwi-300); }
 .stat p {
   margin: 8px 0 0;
   font-size: 14.5px;
