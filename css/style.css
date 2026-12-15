@@ -162,18 +162,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
   gap: 4px;
-  margin-left: auto;
 }
 .nav a {
   padding: 9px 12px;
   border-radius: 999px;
   font-size: 15px;
   font-weight: 600;
+  text-align: center;
   color: var(--ink);
   text-decoration: none;
   transition: background .2s ease, color .2s ease;
 }
+.nav a[href="#about"] { white-space: nowrap; }
 .nav a:hover { background: var(--kiwi-100); color: var(--forest); }
 .nav a.is-active { background: var(--forest); color: var(--white); }
 
