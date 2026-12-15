@@ -28,4 +28,4 @@ python3 -m http.server 8000
 
 ## Как вернуть прежние изображения
 
-В `index.html` замените `images/photos/photo-3.jpg` на `images/hero.jpg`, `images/photos/photo-1.jpg` на `images/helping.jpg`, а `images/photos/chess.jpg` на `images/outdoor.jpg`. При необходимости обновите описания `alt` и размеры изображений.
+В `index.html` замените `images/photos/workshop.jpg` на `images/hero.jpg`, `images/photos/photo-1.jpg` на `images/helping.jpg`, а `images/photos/chess.jpg` на `images/outdoor.jpg`. При необходимости обновите описания `alt` и размеры изображений.
