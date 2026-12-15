@@ -961,9 +961,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .section { padding: 64px 0; }
   .container { width: calc(100% - 32px); }
 
-  .stats__grid { width: 100%; gap: 8px; padding: 0 8px; }
-  .stat__label { font-size: clamp(1rem, 4vw, 1.5rem); }
-  .stat p { font-size: 12px; }
+  .stats__grid { width: 100%; grid-template-columns: 1fr; gap: 28px; padding: 0 16px; }
 
   .family__grid,
   .program__grid,
