@@ -304,7 +304,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .stats__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 .stat { text-align: center; }
@@ -1010,6 +1010,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .container { width: calc(100% - 32px); }
 
   .stats__grid { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
+  .stats__grid .stat:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
 
   .family__grid,
   .program__grid,
