@@ -29,3 +29,7 @@ python3 -m http.server 8000
 ## Как вернуть прежние изображения
 
 В `index.html` замените `images/photos/workshop.jpg` на `images/hero.jpg`, `images/photos/photo-1.jpg` на `images/helping.jpg`, а `images/photos/chess.jpg` на `images/outdoor.jpg`. При необходимости обновите описания `alt` и размеры изображений.
+
+## Поисковая оптимизация
+
+На странице настроены заголовок, описание, Open Graph и структурированные данные Schema.org. `robots.txt` разрешает индексацию. После подтверждения основного домена необходимо добавить canonical, абсолютные ссылки для Open Graph и sitemap.xml, а также подключить Яндекс Вебмастер и Google Search Console. Индексация и позиции не гарантируются. Перед публикацией проверьте адрес и контактные данные.
