@@ -303,8 +303,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: 38px 0;
 }
 .stats__grid {
+  width: 100%;
+  max-width: none;
+  padding: 0 clamp(16px, 3vw, 48px);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 .stat { text-align: center; }
@@ -1009,8 +1012,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .section { padding: 64px 0; }
   .container { width: calc(100% - 32px); }
 
-  .stats__grid { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
-  .stats__grid .stat:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .stats__grid { width: 100%; gap: 8px; padding: 0 8px; }
+  .stat__label { font-size: clamp(1rem, 4vw, 1.5rem); }
+  .stat p { font-size: 12px; }
 
   .family__grid,
   .program__grid,
