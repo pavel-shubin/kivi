@@ -783,9 +783,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .contacts__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
-  align-items: start;
+  grid-template-columns: minmax(0, 680px);
+  justify-content: center;
 }
 .contacts__lead { color: var(--muted); font-size: 17px; margin-bottom: 30px; }
 .contacts__list { display: grid; gap: 20px; }
@@ -813,63 +812,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-decoration: none;
 }
 .contacts__list a:hover { color: var(--kiwi-600); }
-
-.contacts__form {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 26px;
-  padding: 40px 42px;
-  box-shadow: var(--shadow);
-}
-.contacts__form h3 { font-size: 1.5rem; }
-.contacts__form > p { color: var(--muted); font-size: 15.5px; }
-.field { margin-bottom: 18px; }
-.field label {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--muted);
-  margin-bottom: 7px;
-}
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  background: var(--cream);
-  font: inherit;
-  font-size: 16px;
-  color: var(--ink);
-  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
-}
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  outline: none;
-  border-color: var(--kiwi);
-  background: var(--white);
-  box-shadow: 0 0 0 4px rgba(122, 184, 0, .18);
-}
-.field textarea { resize: vertical; min-height: 90px; }
-.field.is-invalid input,
-.field.is-invalid select,
-.field.is-invalid textarea { border-color: #d9534f; background: #fdf3f3; }
-.form__note { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; text-align: center; }
-.form__success {
-  margin: 14px 0 0;
-  padding: 14px 16px;
-  background: var(--kiwi-100);
-  border: 1px solid var(--kiwi-300);
-  border-radius: 12px;
-  color: var(--forest);
-  font-weight: 600;
-  font-size: 15px;
-  text-align: center;
-}
 
 /* ---------- Подвал ---------- */
 .footer {
@@ -1031,7 +973,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero__card-num { font-size: 21px; }
 
   .workshops { padding: 30px 22px; }
-  .contacts__form { padding: 30px 22px; }
 
   .footer__grid { grid-template-columns: 1fr; gap: 34px; }
   .footer__bottom { flex-direction: column; }
