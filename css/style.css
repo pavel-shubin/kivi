@@ -895,16 +895,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .to-top:hover { background: var(--kiwi-600); }
 
 /* ---------- Анимации появления ---------- */
-.reveal {
+.has-reveal-animation .reveal {
   opacity: 0;
   transform: translateY(26px);
   transition: opacity .7s ease, transform .7s ease;
 }
-.reveal.is-visible { opacity: 1; transform: none; }
+.has-reveal-animation .reveal.is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .has-reveal-animation .reveal { opacity: 1; transform: none; transition: none; }
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
