@@ -1,178 +1,129 @@
-/* Частная школа «КИВИ» — интерактив сайта */
-
+/* Интерактив семейных классов «КИВИ». */
 (function () {
   'use strict';
 
-  /* ---------- Шапка: тень при скролле + кнопка «наверх» ---------- */
-  const header = document.getElementById('header');
-  const toTop = document.getElementById('toTop');
+  const MOBILE_BREAKPOINT = 1080;
+  const SCROLL_OFFSET = 84;
+  const ACTIVE_SECTION_OFFSET = 140;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function onScroll() {
-    const y = window.scrollY;
-    header.classList.toggle('is-scrolled', y > 10);
-    toTop.classList.toggle('is-visible', y > 600);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  function initHeader() {
+    const header = document.getElementById('header');
+    const toTop = document.getElementById('toTop');
+    if (!header || !toTop) return;
 
-  /* ---------- Мобильное меню ---------- */
-  const burger = document.getElementById('burger');
-  const nav = document.getElementById('nav');
-
-  function closeMenu() {
-    nav.classList.remove('is-open');
-    burger.classList.remove('is-open');
-    burger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    function update() {
+      header.classList.toggle('is-scrolled', window.scrollY > 10);
+      toTop.classList.toggle('is-visible', window.scrollY > 600);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
   }
 
-  burger.addEventListener('click', function () {
-    const open = nav.classList.toggle('is-open');
-    burger.classList.toggle('is-open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
+  function initNavigation() {
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    if (!burger || !nav) return;
 
-  nav.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', closeMenu);
-  });
+    function setMenuOpen(open) {
+      nav.classList.toggle('is-open', open);
+      burger.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
 
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 1080) closeMenu();
-  });
-
-  /* ---------- Плавный скролл с учётом фиксированной шапки ---------- */
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      const id = anchor.getAttribute('href');
-      if (id.length < 2) return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 84;
-      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+    burger.addEventListener('click', function () {
+      setMenuOpen(!nav.classList.contains('is-open'));
     });
-  });
-
-  /* ---------- Подсветка активного раздела в меню ---------- */
-  const sections = Array.from(document.querySelectorAll('main section[id]'));
-  const navLinks = Array.from(nav.querySelectorAll('a'));
-
-  function highlight() {
-    let current = '';
-    const pos = window.scrollY + 140;
-    sections.forEach(function (sec) {
-      if (sec.offsetTop <= pos) current = sec.id;
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setMenuOpen(false); });
     });
-    navLinks.forEach(function (link) {
-      link.classList.toggle('is-active', link.getAttribute('href') === '#' + current);
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > MOBILE_BREAKPOINT) setMenuOpen(false);
     });
-  }
-  window.addEventListener('scroll', highlight, { passive: true });
-  highlight();
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenuOpen(false);
+        burger.focus();
+      }
+    });
 
-  /* ---------- Появление блоков при скролле ---------- */
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
+    const sections = Array.from(document.querySelectorAll('main section[id]:not([hidden])'));
+    const navLinks = Array.from(nav.querySelectorAll('a:not([hidden])'));
+    function highlight() {
+      let current = '';
+      const position = window.scrollY + ACTIVE_SECTION_OFFSET;
+      sections.forEach(function (section) {
+        if (section.offsetTop <= position) current = section.id;
       });
-    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
-  /* ---------- Счётчики статистики ---------- */
-  const counters = document.querySelectorAll('.stat__num[data-count]');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function animateCount(el) {
-    const target = parseInt(el.dataset.count, 10);
-    if (reduced || target <= 1) { el.textContent = target; return; }
-    const duration = 1100;
-    const start = performance.now();
-    function tick(now) {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased);
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  if ('IntersectionObserver' in window) {
-    const co = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          co.unobserve(entry.target);
-        }
+      navLinks.forEach(function (link) {
+        link.classList.toggle('is-active', link.getAttribute('href') === '#' + current);
       });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { co.observe(el); });
-  } else {
-    counters.forEach(function (el) { el.textContent = el.dataset.count; });
+    }
+    window.addEventListener('scroll', highlight, { passive: true });
+    highlight();
   }
 
-  /* ---------- Валидация и отправка формы ---------- */
-  const form = document.getElementById('lead-form');
-  const success = document.getElementById('form-success');
+  function initAnchorLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (event) {
+        const id = anchor.getAttribute('href').slice(1);
+        const target = id && document.getElementById(id);
+        if (!target || target.hidden) return;
+        event.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+        window.scrollTo({ top: Math.max(top, 0), behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+    });
+  }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    let valid = true;
-
-    form.querySelectorAll('.field').forEach(function (f) { f.classList.remove('is-invalid'); });
-
-    const name = form.elements.name;
-    const phone = form.elements.phone;
-
-    if (!name.value.trim() || name.value.trim().length < 2) {
-      name.closest('.field').classList.add('is-invalid');
-      valid = false;
-    }
-
-    const digits = phone.value.replace(/\D/g, '');
-    if (digits.length < 10) {
-      phone.closest('.field').classList.add('is-invalid');
-      valid = false;
-    }
-
-    if (!valid) {
-      const firstBad = form.querySelector('.is-invalid input');
-      if (firstBad) firstBad.focus();
+  function observeOnce(elements, options, callback) {
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach(callback);
       return;
     }
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        callback(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, options);
+    elements.forEach(function (element) { observer.observe(element); });
+  }
 
-    /* Демо-форма: заявка не отправляется на сервер */
-    success.hidden = false;
-    form.reset();
-    setTimeout(function () { success.hidden = true; }, 6000);
-  });
+  function initReveals() {
+    const elements = document.querySelectorAll('.reveal');
+    if (reducedMotion || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('has-reveal-animation');
+    observeOnce(elements, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }, function (element) {
+      element.classList.add('is-visible');
+    });
+  }
 
-  /* Маска-подсказка для телефона: необязательно, но вежливо */
-  const phoneInput = form.elements.phone;
-  phoneInput.addEventListener('input', function () {
-    let d = phoneInput.value.replace(/\D/g, '').slice(0, 11);
-    if (d.startsWith('8')) d = '7' + d.slice(1);
-    if (!d.startsWith('7')) d = '7' + d;
-    let out = '+7';
-    if (d.length > 1) out += ' (' + d.slice(1, 4);
-    if (d.length >= 4) out += ') ' + d.slice(4, 7);
-    if (d.length >= 7) out += '-' + d.slice(7, 9);
-    if (d.length >= 9) out += '-' + d.slice(9, 11);
-    phoneInput.value = out;
-  });
+  function initCounters() {
+    const counters = document.querySelectorAll('.stat__num[data-count]');
+    observeOnce(counters, { threshold: 0.6 }, function (element) {
+      const target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+      if (reducedMotion || target <= 1) {
+        element.textContent = String(target);
+        return;
+      }
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - start) / 1100, 1);
+        element.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
 
-  phoneInput.addEventListener('focus', function () {
-    if (!phoneInput.value) phoneInput.value = '+7 (';
-  });
-  phoneInput.addEventListener('blur', function () {
-    if (phoneInput.value === '+7 (') phoneInput.value = '';
-  });
+  initHeader();
+  initNavigation();
+  initAnchorLinks();
+  initReveals();
+  initCounters();
 })();
